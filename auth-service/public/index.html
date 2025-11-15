@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication System</title>
+    <link id="theme-style" rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="auth-shell">
+        <header class="panel-header">
+            <h1>Вход или регистрация</h1>
+            <p>Используйте существующий аккаунт или создайте новый — всего пара кликов.</p>
+        </header>
+
+        <div class="forms-grid">
+            <article class="form-card">
+                <h2>Регистрация</h2>
+                <p class="form-subtitle">Новый пользователь? Начните с создания учетной записи.</p>
+                <form id="register-form" novalidate>
+                    <label for="register-username">Имя пользователя</label>
+                    <input type="text" id="register-username" placeholder="Например, user123" autocomplete="username" required>
+
+                    <label for="register-password">Пароль</label>
+                    <div class="input-group">
+                        <input type="password" id="register-password" placeholder="Минимум 6 символов" autocomplete="new-password" minlength="6" required>
+                        <button type="button" class="toggle-password" data-target="register-password" aria-label="Показать пароль">Показать</button>
+                    </div>
+
+                    <div class="form-message" id="register-message" aria-live="polite"></div>
+                    <button type="submit" class="button primary">Создать аккаунт</button>
+                </form>
+            </article>
+
+            <article class="form-card">
+                <h2>Вход</h2>
+                <p class="form-subtitle">Уже зарегистрированы? Авторизуйтесь, чтобы продолжить.</p>
+                <form id="login-form" novalidate>
+                    <label for="login-username">Имя пользователя</label>
+                    <input type="text" id="login-username" placeholder="Ваш логин" autocomplete="username" required>
+
+                    <label for="login-password">Пароль</label>
+                    <div class="input-group">
+                        <input type="password" id="login-password" placeholder="Ваш пароль" autocomplete="current-password" required>
+                        <button type="button" class="toggle-password" data-target="login-password" aria-label="Показать пароль">Показать</button>
+                    </div>
+
+                    <div class="form-message" id="login-message" aria-live="polite"></div>
+                    <button type="submit" class="button primary">Войти</button>
+                </form>
+            </article>
+        </div>
+
+        <div class="theme-switcher">
+            <button id="theme-toggle" class="button secondary" data-theme-toggle>Сменить тему</button>
+        </div>
+    </main>
+</body>
+</html>
